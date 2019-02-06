@@ -1,2 +1,2 @@
 Welcome to the Champaign wiki!
-Here you will find a bunch of more documentation on individual parts of Champaign, as well as links to other resources relating to the different sections or different services that Champaign depends on.
+Here you will find more detailed documentation on individual parts of Champaign, as well as links to other resources relating to the different sections or different services that Champaign depends on.
