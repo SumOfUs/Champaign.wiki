@@ -1,0 +1,2 @@
+Braintree and GoCardless
+Cover the `Payments` module and the models in it (e.g. `Payments::Braintree::Transaction` and `Payments::GoCardless::Transaction`). Also shortly cover user flows and webhooks from both.
