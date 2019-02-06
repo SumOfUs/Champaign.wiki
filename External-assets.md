@@ -1,0 +1,1 @@
+Write documentation on the default assets in the repository, how external assets are structured in `sou-assets`, and how to build them.
