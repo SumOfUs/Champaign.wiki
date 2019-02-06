@@ -1,0 +1,2 @@
+ActionKit and ShareProgress.
+Also cover the SP stats service and the ActionKit worker but document those more thoroughly in their own repos. Cover what you need for local development (e.g. you don't need to run the AK worker).
