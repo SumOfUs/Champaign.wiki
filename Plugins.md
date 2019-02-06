@@ -1,4 +1,9 @@
-# Plugin Refs
+# #TODO - what to add here
+What's a plugin? Any component on the page that owns its own data in the DB and therefore needs to have its own model.
+
+Each plugin should have a sub section that links to the relevant external repository. The external repositories should have their own documentation covering setup and running, tests and deployment.
+
+# Plugin refs
 
 If you take look at the methods and service classes that tie together LiquidLayouts, LiquidPartials, and Plugins, you'll notice a lot of references to an entity called a 'ref'. It's a pretty straightforward scheme with one 
 objective - allow a Page to have more than one instance of a plugin. 
