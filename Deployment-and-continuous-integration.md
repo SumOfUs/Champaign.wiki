@@ -13,3 +13,10 @@ We have continuous delivery set up through [CircleCI](https://circleci.com/gh/Su
 You can look at the CI setup in the `.circleci/` directory. You'll find the different jobs in `.circleci/config.yml` and the two deploy scripts in `deploy.sh` and `deploy_testing.sh`. 
 
 In order to debug production issues, you will want to set up your Elastic Beanstalk command line tool. Install the [AWS cli tool](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [set up your ssh keys](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb3-ssh.html) - you can find what you need on LastPass.  
+
+## If you need to SSH onto the live environment...
+
+* set up the SSH keys per the instructions above
+* issue `eb ssh [environment-name]` with either `env-production-1` or `env-staging` as environment name, depending on which you need
+* if there are multiple instances, choose which one to SSH into or just press enter to get the default
+* find out the application container ID with `sudo docker ps`. Then issue `sudo docker exec -ti <containerId> bash` and you're in. You can issue `rails c` to get the console up.
