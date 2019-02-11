@@ -11,17 +11,20 @@ We use ActionKit to send our mailings to our mailing lists, and our analysts use
 
 Champaign integrates with ActionKit directly through the ActionKit REST API, as well as by publishing events to a fifo queue hosted on AWS SQS. From there, a separate worker (the [champaign-ak-worker](https://github.com/SumOfUs/champaign-ak-processor)) processes the messages against the ActionKit API. Many events are processed through the queue in order to improve user interaction. Sometimes, ActionKit takes a long time to process a request, or returns a random 500 response from the API. Having the separate worker allows us to automatically retry randomly failed requests, ensures that both members' and campaigners' user experience doesn't suffer from long processing times, and allows us to persist pending requests against the API whenever processing against ActionKit fails for a longer time for a reason or another (in this case the messages simply land on the dead letter queue which we can process once the issue has been resolved).
 
-Despite having this external service to communicate with ActionKit, Champaign still needs to access ActionKit's API directly in a couple of cases, that's why you'll need to configure AK credentials in order to run Champaign. You'll be able to do this using environment variables in production, or overriding the proper keys in config/settings.development.local.yml for development.
+Despite having this external service to communicate with ActionKit, Champaign still needs to access ActionKit's API directly in a couple of cases, that's why you'll need to configure AK credentials in order to run Champaign. You'll be able to do this using environment variables in production.
 
-
+For local development, you don't need to run the champaign AK processor - you can simply set the AK credentials in config/settings.development.local.yml.
 
 # ShareProgress
+ShareProgress (SP) is a service that allows you to create multiple versions of three share types (Facebook, Twitter and Email shares). It serves the shares for you and uses a multi armed bandit algorithm to direct different amounts of traffic to the different share variant, eventually almost exclusively serving the variant that has performed the best. Champaign interacts with ShareProgress through the SP REST API for which we have a [wrapper gem](https://github.com/SumOfUs/share_progress). 
 
+Look into the [ShareProgress API docs](https://docs.google.com/document/d/1f1Jktt4gk9b3qugH8h-3bj6DoijQ3_6-RxUw5uq7DWU/edit) for an explanation of their class abstractions (they notions of variants and buttons are pretty much duplicated for share abstractions in Champaign).
+
+We also host a [service](https://github.com/SumOfUs/share_progress_stats_service) that periodically fetches ShareProgress analytics and updates the numbers on the share variants persisted in Champaign.
+
+Champaign also supports creating WhatsApp shares, but those are not served through ShareProgress and have no multi armed bandit to support them. Traffic is directed to them at random and campaigners need to delete the less performant shares if they want to 'promote' a share variant that is doing better. You can look at how the WhatsApp shares are created and served if you want to introduce a new share type.
+
+For local development, you will need to have the ShareProgress API key configured in your development.local.yml.
 
 # Payment processors
 The payment processors are covered in more detail in their own section [on this wiki page](https://github.com/SumOfUs/Champaign/wiki/Payment-processors).
-
-
-ActionKit and ShareProgress.
-
-Also cover the SP stats service and the ActionKit worker but document those more thoroughly in their own repos. Cover what you need for local development (e.g. you don't need to run the AK worker).
