@@ -7,6 +7,7 @@ We have continuous delivery set up through [CircleCI](https://circleci.com/gh/Su
   * Use it as final QA before cutting a release and to test infrastructure changes before replicating them on production. 
   * The `development` branch will deploy here.
 * `master` branch deploys automatically to [production](https://actions.sumofus.org/pages)
+  * The production environment is an auto scaling environment with a minimum of two instances behind a load balancer
 
 You can look at the CI setup in the `.circleci/` directory. You'll find the different jobs in `.circleci/config.yml` and the two deploy scripts in `deploy.sh` and `deploy_testing.sh`. 
 
