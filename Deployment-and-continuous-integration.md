@@ -1,4 +1,4 @@
-Champaign is deployed on AWS Elastic Beanstalk.
+Champaign is deployed on [AWS Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/).
 We have continuous delivery set up through [CircleCI](https://circleci.com/gh/SumOfUs/Champaign). We have three different environments - `feature/testing` `staging` and `production`. 
 * Use the [feature environment](https://testing.sumofus.org/pages) to deploy work that you want to demo to campaigners from a feature branch. 
   * Any branch with a name beginning with the word 'feature' will deploy here. 
