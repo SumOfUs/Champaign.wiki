@@ -13,6 +13,6 @@ Each member facing action page has a layout. The layout includes many partials. 
 
 There are also plenty of partials for layouts, such as a footer, that don't have anything to do with plugins, but it makes sense to extract these components into partials so they can be reused between different layouts.
 
-
+### what was on the todo
 
 Write about templates here (liquid layouts + partials + slim partials - why). Also update the generic templates so that the project works without external assets. Primary vs. post action vs. scrolling templates. Update this when we decide how to structure templates long term.
