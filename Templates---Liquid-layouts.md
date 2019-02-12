@@ -1,1 +1,0 @@
-Write about templates here (liquid layouts + partials + slim partials - why). Also update the generic templates so that the project works without external assets. Primary vs. post action vs. scrolling templates. Update this when we decide how to structure templates long term.
